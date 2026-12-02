@@ -1,0 +1,77 @@
+# search details
+search_space: "einspace"
+search_strategy: "evolution"
+steps: 500
+backtrack: true
+mode: "iterative"
+time_limit: 300000
+max_id_limit: 100000000
+depth_limit: 20000000
+mem_limit: 2485125100000000000000
+individual_mem_limit: 248512510000000000
+batch_pass_limit: 1
+
+# search strategy specific details
+population_size: 100
+architecture_seed: None # "convnextv2_tiny+resnet18+wideresnet16_4+vit+mlpmixer"
+mutation_strategy: "random"
+selection_strategy: "tournament"
+tournament_size: 10
+n_tries: 1000
+
+# evaluation details
+dataset: "collimation0"
+load_in_gpu: true
+num_classes: 2
+channels: 3
+image_size:
+  - 256
+  - 256
+input_mode: "im"
+
+# training details
+score: "collimation"
+epochs: 40
+patience: 5
+test_epochs: 200
+batch_size: 16
+gradient_accumulation: 16
+hpo_runs: 1
+lr: 0.0001
+momentum: 0.9
+weight_decay: 0.0005
+
+# logging and plotting
+verbose_search: false
+verbose_eval: false
+visualise: true
+vis_interval : 10
+
+visualise_scale: 0.8
+print_after: 1000
+
+# saving results and figures
+figures_path: "figures"
+results_path: "results"
+
+# continue search
+continue_search: true
+load_from: None
+
+
+# ???
+quality_diversity : true
+archive_capacity : true
+generational : false
+regularised : true
+elitism : 0
+mutation_rate : 0.5
+crossover_strategy : "one_point"
+crossover_rate : 1
+add_full_paths : True
+distance_fn : "rcswx"
+distance_threshold : 1
+restart_time : 100
+restart_time_limit : 100
+stem_out_channels : 2
+network_wrapper: "backbone"
